@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد آتن ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #050510;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container { width: 90%; max-width: 600px; padding: 20px; }
+        .screen { display: none; animation: fadeIn 1.5s ease forwards; }
+        .active { display: block; }
+        
+        /* الشاشة الأولى */
+        .english-title { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ffd700; margin-bottom: 20px; }
+        .main-title { font-size: 2.2rem; color: #ff3366; margin-bottom: 30px; text-shadow: 0 0 15px rgba(255,51,102,0.5); }
+        .heart-btn { font-size: 5rem; cursor: pointer; background: none; border: none; animation: pulse 1.2s infinite; outline: none; }
+        .hint { color: #888; margin-top: 15px; font-size: 1.1rem; }
+
+        /* الشاشة الثانية */
+        .text-line { opacity: 0; margin: 15px 0; font-size: 1.25rem; line-height: 1.8; transition: opacity 1s ease; }
+        .show-line { opacity: 1; }
+        
+        /* العداد */
+        .counter-box { margin-top: 30px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .counter-title { color: #aaa; font-size: 1.1rem; margin-bottom: 10px; }
+        .counter-grid { display: flex; justify-content: space-around; margin-top: 15px; direction: ltr; }
+        .counter-item { font-size: 1.2rem; font-weight: bold; color: #ffd700; }
+        .counter-item span { display: block; font-size: 0.9rem; color: #fff; margin-top: 5px; }
+
+        /* الصورة */
+        .image-container { margin-top: 35px; position: relative; display: inline-block; }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #ff3366; box-shadow: 0 0 20px rgba(255,51,102,0.4); }
+        
+        /* الأزرار والنهاية */
+        .action-btn { background: #ff3366; color: #fff; border: none; padding: 12px 30px; font-size: 1.2rem; border-radius: 25px; cursor: pointer; margin-top: 30px; font-family: 'Cairo', sans-serif; box-shadow: 0 5px 15px rgba(255,51,102,0.4); transition: 0.3s; }
+        .action-btn:hover { transform: scale(1.05); }
+        .popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 100; padding: 20px; }
+        .popup-content { background: #111; padding: 30px; border-radius: 20px; border: 2px solid #ff3366; max-width: 500px; line-height: 1.8; font-size: 1.3rem; position: relative; }
+        .close-popup { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #aaa; }
+        
+        .final-text { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #ffd700; margin-top: 40px; opacity: 0; transition: 2s; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        .forever-text { font-family: 'Dancing Script', cursive; font-size: 2rem; color: #fff; margin-top: 10px; opacity: 0; transition: 2s; }
+
+        /* الأنميشن */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        
+        /* النجوم المتساقطة في الخلفية للنهاية */
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.6; animation: float 4s infinite linear; }
+        @keyframes float { from { transform: translateY(0px) translateX(0px); opacity: 0; } 50% { opacity: 0.8; } to { transform: translateY(-100px) translateX(20px); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- موسيقى البيانو (ضع رابط الأغنية في الـ src أدناه) -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- الشاشة الأولى -->
+        <div id="screen1" class="screen active">
+            <h1 class="english-title">Happy Birthday 🎂</h1>
+            <h2 class="main-title">❤️ آتن حبيبة الروح ❤️</h2>
+            <button class="heart-btn" onclick="startExperience()">❤️</button>
+            <p class="hint">“اضغطي على القلب…”</p>
+        </div>
+
+        <!-- الشاشة الثانية والثالثة والرابعة (تظهر بالتسلسل) -->
+        <div id="screen2" class="screen">
+            <div id="story-text">
+                <p class="text-line">آتن…</p>
+                <p class="text-line">كل عام وانتي بألف خير يا حبيبة الروح. ❤️</p>
+                <p class="text-line">أتمنى تكون هالسنة بداية لكل فرحة تنتظرينها.</p>
+                <p class="text-line">أتمنى أشوف الابتسامة ما تفارق وجهج، ورب العالمين يحقق كل أحلامج.</p>
+                <p class="text-line">يمكن ما عندي هدية غالية أقدمها إلج اليوم…</p>
+                <p class="text-line">بس عندي دعوة من كل كلبي:</p>
+                <p class="text-line">الله يحفظج، ويوفقج بدراستج، ويبعد عنج كل تعب وحزن.</p>
+                <p class="text-line">وأتمنى أكون سبب ولو بسيط بابتسامتج.</p>
+                <p class="text-line">عيد ميلاد سعيد يا آتن…</p>
+                <p class="text-line" style="font-weight: bold; color: #ff3366;">من حيدر ❤️</p>
+            </div>
+
+            <!-- العداد الزمني -->
+            <div id="counter-section" class="counter-box" style="display:none;">
+                <p class="counter-title">منذ أن تعرفنا… (10 سبتمبر 2025)</p>
+                <div class="counter-grid">
+                    <div class="counter-item"><span id="days">0</span>أيام</div>
+                    <div class="counter-item"><span id="hours">0</span>ساعات</div>
+                    <div class="counter-item"><span id="minutes">0</span>دقائق</div>
+                </div>
+            </div>
+
+            <!-- صورة آتن -->
+            <div id="image-section" class="image-container" style="display:none;">
+                <!-- استبدل الرابط أدناه برابط صورتها المباشر -->
+                <img src="https://placehold.co/200x200/png?text=Aten+Image" class="profile-img" alt="آتن">
+                <div id="hearts-fly"></div>
+            </div>
+
+            <!-- زر النهاية -->
+            <div id="btn-section" style="display:none;">
+                <button class="action-btn" onclick="togglePopup(true)">اضغطي هنا يا آتن ❤️</button>
+            </div>
+
+            <!-- الخاتمة المميزة -->
+            <h1 id="love-text" class="final-text">I Love You, Aten ❤️</h1>
+            <h2 id="forever-text" class="forever-text">Forever.</h2>
+        </div>
+    </div>
+
+    <!-- نافذة الرسالة الأخيرة -->
+    <div id="final-popup" class="popup">
+        <div class="popup-content">
+            <span class="close-popup" onclick="togglePopup(false)">&times;</span>
+            <p>“يمكن الأيام ما كانت سهلة…</p>
+            <p style="margin: 15px 0;">لكن وجودج بحياتي من أجمل الأشياء اللي صارت إلي.</p>
+            <p style="font-weight: bold; color: #ff3366;">كل عام وانتي حبيبة الروح.”</p>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            // تشغيل الموسيقى
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(error) { console.log("المتصفح حظر التشغيل التلقائي حتى الآن"); });
+
+            // الانتقال للشاشة الثانية
+            document.getElementById('screen1').classList.remove('active');
+            document.getElementById('screen2').classList.add('active');
+
+            // إظهار الكلام سطر سطر
+            var lines = document.querySelectorAll('.text-line');
+            var delay = 1000; 
+            lines.forEach(function(line, index) {
+                setTimeout(function() {
+                    line.classList.add('show-line');
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                }, delay * (index + 1));
+            });
+
+            // إظهار العداد والصورة بعد انتهاء الكلام
+            setTimeout(function() {
+                document.getElementById('counter-section').style.display = 'block';
+                startCounter();
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, delay * (lines.length + 1));
+
+            setTimeout(function() {
+                document.getElementById('image-section').style.style = 'inline-block';
+                document.getElementById('image-section').style.display = 'inline-block';
+                createStars();
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, delay * (lines.length + 3));
+
+            // إظهار الزر والنهاية المميزة
+            setTimeout(function() {
+                document.getElementById('btn-section').style.display = 'block';
+                document.getElementById('love-text').style.opacity = '1';
+                setTimeout(function() {
+                    document.getElementById('forever-text').style.opacity = '1';
+                }, 2000);
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, delay * (lines.length + 5));
+        }
+
+        // حساب العداد من تاريخ 10 سبتمبر 2025
+        function startCounter() {
+            var startDate = new Date("2025-09-10T00:00:00").getTime();
+            setInterval(function() {
+                var now = new Date().getTime();
+                var diff = now - startDate;
+
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+            }, 1000);
+        }
+
+        function togglePopup(show) {
+            document.getElementById('final-popup').style.display = show ? 'flex' : 'none';
+        }
+
+        // صنع نجوم متحركة في الخلفية للنهاية
+        function createStars() {
+            for (let i = 0; i < 30; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * window.innerWidth + 'px';
+                star.style.top = Math.random() * window.innerHeight + 'px';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(star);
+            }
+        }
+    </script>
+</body>
+</html>
